@@ -22,7 +22,7 @@ const Mybookings = () => {
             try {
 
                 const response = await axios.get(
-                    "http://localhost:3000/user/my-bookings",
+                    `${import.meta.env.VITE_API_URL}/user/my-bookings`,
                     {
                         headers: {
                             Authorization: `Bearer ${token}`

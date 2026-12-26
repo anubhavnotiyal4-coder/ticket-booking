@@ -8,7 +8,7 @@ import Confirmbooking from './Components/Confirmbooking';
 import Register from './Components/Register';
 import Mybookings from './Components/Mybookings';
 import Profile from './Components/Profile';
-import AdminTrains from './Components/adminpanel/admin';
+import AdminTrains from './Components/adminpanel/Admin';
 import AdminUsers from './Components/adminpanel/Adminuser';
 import AdminBookings from './Components/adminpanel/Adminbookings';
 import Adminnav from './Components/adminpanel/Adminnav';

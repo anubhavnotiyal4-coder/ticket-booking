@@ -38,7 +38,7 @@ const AdminTrains = () => {
             setLoading(true);
 
             const { data } = await axios.get(
-                'http://localhost:3000/train/all'
+                `${import.meta.env.VITE_API_URL}/train/all`
             );
 
             setTrains(Array.isArray(data) ? data : data.trains || []);
@@ -72,7 +72,7 @@ const AdminTrains = () => {
             if (editingId) {
 
                 await axios.put(
-                    `http://localhost:3000/train/${editingId}`,
+                    `${import.meta.env.VITE_API_URL}/train/${editingId}`,
                     formData,
                     config
                 );
@@ -82,7 +82,7 @@ const AdminTrains = () => {
             } else {
 
                 await axios.post(
-                    'http://localhost:3000/train/',
+                    `${import.meta.env.VITE_API_URL}/train/`,
                     formData,
                     config
                 );
@@ -126,7 +126,7 @@ const AdminTrains = () => {
 
         try {
             await axios.delete(
-                `http://localhost:3000/train/${id}`,
+                `${import.meta.env.VITE_API_URL}/train/${id}`,
                 config
             );
 

@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -60,7 +59,7 @@ const Confirmbooking = () => {
             }
 
             const bookingResponse = await axios.post(
-                "http://localhost:3000/user/book-ticket",
+                `${import.meta.env.VITE_API_URL}/user/book-ticket`,
                 bookingData,
                 {
                     headers: {
@@ -73,7 +72,7 @@ const Confirmbooking = () => {
             const bookingId = booking._id;
 
             const orderResponse = await axios.post(
-                "http://localhost:3000/payment/create-order",
+                `${import.meta.env.VITE_API_URL}/payment/create-order`,
                 { bookingId },
                 {
                     headers: {
@@ -98,6 +97,7 @@ const Confirmbooking = () => {
             if (!loaded) {
                 throw new Error("Razorpay SDK failed to load.");
             }
+
             const options = {
 
                 key: razorpayKey,
@@ -117,7 +117,7 @@ const Confirmbooking = () => {
                     try {
 
                         const verifyResponse = await axios.post(
-                            "http://localhost:3000/payment/verify-payment",
+                            `${import.meta.env.VITE_API_URL}/payment/verify-payment`,
                             {
                                 bookingId,
                                 razorpay_order_id: response.razorpay_order_id,
@@ -149,7 +149,6 @@ const Confirmbooking = () => {
                 }
 
             };
-
 
             const paymentObject = new window.Razorpay(options);
 

@@ -27,9 +27,9 @@ const Admindashboard = () => {
             };
 
             const [userRes, trainRes, bookingRes] = await Promise.all([
-                axios.get('http://localhost:3000/admin/users', config),
-                axios.get('http://localhost:3000/admin/all', config),
-                axios.get('http://localhost:3000/admin/bookings', config)
+                axios.get(`${import.meta.env.VITE_API_URL}/admin/users`, config),
+                axios.get(`${import.meta.env.VITE_API_URL}/admin/all`, config),
+                axios.get(`${import.meta.env.VITE_API_URL}/admin/bookings`, config)
             ]);
 
             setUsers(

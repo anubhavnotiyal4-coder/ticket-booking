@@ -9,7 +9,6 @@ const {
     getUserProfile,
     
 } = require("../controllers/usercontrollers");
-
 router.post("/register", createuser);
 router.post("/login", login);
 router.get("/profile", authMiddleware, getUserProfile);

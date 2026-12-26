@@ -29,7 +29,7 @@ const Home = () => {
                 setLoading(true);
 
                 const response = await axios.get(
-                    "http://localhost:3000/train/all"
+                    `${import.meta.env.VITE_API_URL}/train/all`
                 );
 
                 const data = response.data;

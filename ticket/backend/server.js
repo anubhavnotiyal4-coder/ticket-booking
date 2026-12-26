@@ -33,14 +33,22 @@ app.use("/payment", payment);
 async function startApp() {
     try {
         await db();
+
         console.log("MongoDB connected successfully");
-    } catch (err) {
-        console.error("MongoDB not connected:", err);
+
+        const PORT = process.env.PORT || 3000;
+
+        app.listen(PORT, () => {
+            console.log(`Server running on port ${PORT}`);
+        });
+
+    } catch (error) {
+        console.log("MongoDB connection failed:", error.message);
+        console.error("LOGIN ERROR:", error);
     }
 }
 
 startApp();
-
 app.listen(3000, () => {
     console.log("Server is running on port 3000");
 });
